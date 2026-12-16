@@ -1,15 +1,11 @@
-﻿namespace Messerli.ChangeCase
+﻿namespace Messerli.ChangeCase;
+
+public static partial class StringCaseExtensions
 {
-    public static partial class StringCaseExtensions
+    private readonly struct SplitResult(int nextStartIndex, string result)
     {
-        private readonly struct SplitResult
-        {
-            public readonly string Result;
+        public string Result { get; } = result.ToLower();
 
-            public readonly int NextStartIndex;
-
-            public SplitResult(int nextStartIndex, string result)
-                => (Result, NextStartIndex) = (result.ToLower(), nextStartIndex);
-        }
+        public int NextStartIndex { get; } = nextStartIndex;
     }
 }

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="ChangeLog.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="global.json" />
+    <File Path="Packages.props" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Messerli.ChangeCase.Test/Messerli.ChangeCase.Test.csproj" />
+  <Project Path="Messerli.ChangeCase/Messerli.ChangeCase.csproj" />
+</Solution>
