@@ -27,6 +27,7 @@ dotnet pack --configuration Release --output nupkg
 - `Directory.Build.props` holds the shared settings (`LangVersion latest`, nullable, implicit usings, `IsPackable=false` by default), NuGet metadata and deterministic-build settings. SourceLink comes from the SDK. Only `Messerli.ChangeCase.csproj` sets `IsPackable=true`.
 - Code must compile for `netstandard2.0`. Language features that need runtime types (`init`, `required`, records with `init` properties) need polyfills there.
 - The package version is set in `Messerli.ChangeCase.csproj` (`<Version>`). Record user-visible changes in `ChangeLog.md`.
+- Releasing: publishing a GitHub Release runs `.github/workflows/publish.yml`. It fails unless the release tag (`v2.0.0` or `2.0.0`) matches `<Version>`. It then builds, tests, packs and pushes to nuget.org using Trusted Publishing (OIDC, `NuGet/login`), with the nuget.org profile name in the `NUGET_USER` secret. No API key is stored.
 
 ## Architecture
 
